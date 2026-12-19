@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  agentRules: false, //disable creating AGENTS.md file (for AI coding guide)
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 export default nextConfig;
