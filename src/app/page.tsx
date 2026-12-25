@@ -53,7 +53,7 @@ export default async function HomePage() {
       {/* Header / navigation */}
       <header className="relative z-10">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8">
-          <Link href="/" aria-label="placeholder home">
+          <Link href="/" aria-label="Placeholder">
             <LogoMark />
           </Link>
           <nav className="flex items-center gap-2 sm:gap-4" aria-label="Main">
@@ -63,9 +63,17 @@ export default async function HomePage() {
             >
               How it works
             </a>
+            {!user && (
+              <Link
+                href="/signup"
+                className="hidden rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/20 sm:inline-block"
+              >
+                Create account
+              </Link>
+            )}
             <Link
               href={ctaHref}
-              className="cursor-pointer inline-flex h-10 items-center rounded-lg bg-teal-800 px-4 text-sm font-semibold text-white transition-colors hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/30"
+              className="inline-flex h-10 items-center rounded-lg bg-teal-800 px-4 text-sm font-semibold text-white transition-colors hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/30"
             >
               {ctaLabel}
             </Link>
@@ -78,7 +86,7 @@ export default async function HomePage() {
         <section className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-24 pt-10 sm:px-8 lg:grid-cols-2 lg:pt-20">
           <div>
             <h1 className="text-4xl font-semibold leading-tight tracking-tight text-teal-950 sm:text-5xl">
-              Welcome to <u>Placeholder</u>
+              Welcome to Placeholder
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">
               Swap shifts without the phone tag. Request a swap, pick up an open
@@ -115,7 +123,7 @@ export default async function HomePage() {
                 <div className="rounded-xl bg-white/80 p-4">
                   <p className="text-sm text-slate-500">You give</p>
                   <p className="mt-0.5 text-base font-medium text-slate-900">
-                    Night shift, Fri 7:00 pm to Sat 7:00 am
+                    Evening shift, Fri 3:00 pm to 11:00 pm
                   </p>
                 </div>
                 <div className="flex justify-center text-teal-800">
@@ -124,7 +132,7 @@ export default async function HomePage() {
                 <div className="rounded-xl bg-white/80 p-4">
                   <p className="text-sm text-slate-500">You get</p>
                   <p className="mt-0.5 text-base font-medium text-slate-900">
-                    Day shift, Sun 7:00 am to 7:00 pm
+                    Day shift, Sun 7:00 am to 3:00 pm
                   </p>
                 </div>
               </div>
@@ -171,10 +179,11 @@ export default async function HomePage() {
 
       <footer className="relative z-10 border-t border-slate-200/80">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-slate-600 sm:px-8">
-          <p>{new Date().getFullYear()} - Web App Project of Mark Del Rosario</p>
+          <p>{new Date().getFullYear()} Web app project - Mark Del Rosario</p>
           <p>Built for clinics, wards, and care teams.</p>
         </div>
       </footer>
     </div>
   );
 }
+
