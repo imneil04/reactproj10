@@ -92,3 +92,12 @@ export async function cancelRequest(requestId: string): Promise<ActionResult> {
   revalidatePath("/dashboard");
   return { ok: true };
 }
+
+export async function pickUpShift(requestId: string): Promise<ActionResult> {
+  await requireUser();
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("pick_up_shift", { p_request_id: requestId });
+  if (error) return { ok: false, error: friendly(error) };
+  revalidatePath("/dashboard");
+  return { ok: true };
+}

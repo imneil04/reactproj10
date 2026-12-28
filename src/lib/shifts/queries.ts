@@ -11,6 +11,8 @@ const REQUEST_SELECT = `
 export type DashboardShifts = {
   shifts: ShiftRow[];
   requests: ShiftRequest[];
+  /** Shifts coworkers have posted that this user could pick up */
+  openPosts: ShiftRequest[];
   /** user id -> full name, for showing who a request involves */
   names: Record<string, string>;
   error: string | null;
@@ -21,7 +23,7 @@ export async function getDashboardShifts(userId: string): Promise<DashboardShift
   const supabase = await createClient();
   const nowIso = new Date().toISOString();
 
-  const [shiftsRes, requestsRes, teamRes] = await Promise.all([
+  const [shiftsRes, requestsRes, openRes, teamRes] = await Promise.all([
     supabase
       .from("shifts")
       .select("id, starts_at, ends_at, unit")
@@ -36,6 +38,14 @@ export async function getDashboardShifts(userId: string): Promise<DashboardShift
       .neq("status", "cancelled")
       .order("created_at", { ascending: false })
       .limit(15),
+    supabase
+      .from("shift_requests")
+      .select(REQUEST_SELECT)
+      .eq("type", "post")
+      .eq("status", "open")
+      .neq("requester_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(50),
     supabase.rpc("team_directory"),
   ]);
 
@@ -44,14 +54,28 @@ export async function getDashboardShifts(userId: string): Promise<DashboardShift
     if (person.full_name) names[person.id] = person.full_name;
   }
 
-  const failed = shiftsRes.error || requestsRes.error;
+  // Soonest first, and hide shifts that have already started
+  const openPosts = ((openRes.data ?? []) as unknown as ShiftRequest[])
+    .filter((r) => r.shift && new Date(r.shift.starts_at).getTime() > Date.now())
+    .sort(
+      (a, b) =>
+        new Date(a.shift!.starts_at).getTime() - new Date(b.shift!.starts_at).getTime()
+    );
+
+  const failed = shiftsRes.error || requestsRes.error || openRes.error;
   if (failed) {
-    console.error("Could not load shifts:", shiftsRes.error?.message, requestsRes.error?.message);
+    console.error(
+      "Could not load shifts:",
+      shiftsRes.error?.message,
+      requestsRes.error?.message,
+      openRes.error?.message
+    );
   }
 
   return {
     shifts: (shiftsRes.data ?? []) as ShiftRow[],
     requests: (requestsRes.data ?? []) as unknown as ShiftRequest[],
+    openPosts,
     names,
     error: failed ? "We couldn't load your shifts. Refresh the page to try again." : null,
   };

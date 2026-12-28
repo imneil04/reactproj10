@@ -10,7 +10,7 @@ import {
   Lock,
   Mail,
   Phone,
-  User,
+  User, ChevronDown
 } from "lucide-react";
 import AuthShell from "@/components/auth/auth-shell";
 import Banner from "@/components/ui/banner";
@@ -126,150 +126,169 @@ export default function SignUpForm() {
     errors[field] ? `${id}-error` : hasHint ? `${id}-hint` : undefined;
 
   return (
-    <AuthShell>
-      <header>
-        <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
-          Create your account
-        </h1>
-        <p className="mt-2 text-base text-slate-600">
-          Use your work email to join your team&rsquo;s schedule.
-        </p>
-      </header>
+    <>
+      <AuthShell>
+        <div>
+          <details className="group mx-auto mt-2 mb-2 rounded-2xl border border-emerald-200 bg-emerald-50">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 p-4 [&::-webkit-details-marker]:hidden">
+              <h3 className="font-semibold text-emerald-900">Registration Temporarily Unavailable</h3>
+              <ChevronDown className="h-5 w-5 shrink-0 text-emerald-700 transition-transform group-open:rotate-180" />
+            </summary>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
-        {errors.form && (
-          <Banner
-            variant="error"
-            title="We couldn't create your account"
-            message={errors.form}
-            onDismiss={() => setErrors((prev) => ({ ...prev, form: undefined }))}
-          />
-        )}
+            <p className="px-4 pb-4 text-sm leading-6 text-slate-700 group-open:animate-dropdown motion-reduce:animate-none">
+              New account registration is currently disabled. Please check back soon.
+            </p>
+          </details>
+        </div>
+        <header>
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
+            Create your account
+          </h1>
+          <p className="mt-2 text-base text-slate-600">
+            Use your work email to join your team&rsquo;s schedule.
+          </p>
+        </header>
 
-        <Field
-          id={nameId}
-          label="Full name"
-          error={errors.fullName}
-          icon={<User className="h-5 w-5" />}
-        >
-          <input
-            id={nameId}
-            type="text"
-            autoComplete="name"
-            placeholder="Jordan Lee"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            disabled={loading}
-            aria-invalid={!!errors.fullName}
-            aria-describedby={describedBy(nameId, "fullName")}
-            className={`${inputBase} pr-3 ${ring("fullName")}`}
-          />
-        </Field>
-
-        <Field
-          id={emailId}
-          label="Work email"
-          error={errors.email}
-          icon={<Mail className="h-5 w-5" />}
-        >
-          <input
-            id={emailId}
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            placeholder="name@clinic.org"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={loading}
-            aria-invalid={!!errors.email}
-            aria-describedby={describedBy(emailId, "email")}
-            className={`${inputBase} pr-3 ${ring("email")}`}
-          />
-        </Field>
-
-        <Field
-          id={phoneId}
-          label={
-            <>
-              Phone <span className="font-normal text-slate-500">(optional)</span>
-            </>
-          }
-          error={errors.phone}
-          icon={<Phone className="h-5 w-5" />}
-        >
-          <input
-            id={phoneId}
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            placeholder="(555) 123-4567"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            disabled={loading}
-            aria-invalid={!!errors.phone}
-            aria-describedby={describedBy(phoneId, "phone")}
-            className={`${inputBase} pr-3 ${ring("phone")}`}
-          />
-        </Field>
-
-        <Field
-          id={passwordId}
-          label="Password"
-          hint="At least 8 characters."
-          error={errors.password}
-          icon={<Lock className="h-5 w-5" />}
-        >
-          <input
-            id={passwordId}
-            type={showPassword ? "text" : "password"}
-            autoComplete="new-password"
-            placeholder="Create a password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            disabled={loading}
-            aria-invalid={!!errors.password}
-            aria-describedby={describedBy(passwordId, "password", true)}
-            className={`${inputBase} pr-11 ${ring("password")}`}
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword((v) => !v)}
-            aria-label={showPassword ? "Hide password" : "Show password"}
-            aria-pressed={showPassword}
-            className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/20"
-          >
-            {showPassword ? (
-              <EyeOff className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Eye className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
-        </Field>
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-teal-800 text-base font-semibold text-white transition-colors hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/30 disabled:cursor-not-allowed disabled:bg-teal-800/70"
-        >
-          {loading && (
-            <Loader2
-              className="h-4 w-4 animate-spin motion-reduce:animate-none"
-              aria-hidden="true"
+        <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
+          {errors.form && (
+            <Banner
+              variant="error"
+              title="We couldn't create your account"
+              message={errors.form}
+              onDismiss={() => setErrors((prev) => ({ ...prev, form: undefined }))}
             />
           )}
-          {loading ? "Creating account" : "Create account"}
-        </button>
-      </form>
 
-      <p className="mt-8 text-center text-sm text-slate-600">
-        Already have an account?{" "}
-        <Link
-          href="/login"
-          className="rounded font-medium text-teal-800 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/20"
-        >
-          Sign in
-        </Link>
-      </p>
-    </AuthShell>
+          <Field
+            id={nameId}
+            label="Full name"
+            error={errors.fullName}
+            icon={<User className="h-5 w-5" />}
+          >
+            {/**disabled={loading} */}
+            <input
+              id={nameId}
+              type="text"
+              autoComplete="name"
+              placeholder="Jordan Lee"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              disabled={true}
+              aria-invalid={!!errors.fullName}
+              aria-describedby={describedBy(nameId, "fullName")}
+              className={`${inputBase} pr-3 ${ring("fullName")}`}
+            />
+          </Field>
+
+          <Field
+            id={emailId}
+            label="Work email"
+            error={errors.email}
+            icon={<Mail className="h-5 w-5" />}
+          >
+            {/**disabled={loading} */}
+            <input
+              id={emailId}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              placeholder="name@clinic.org"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              disabled={true}
+              aria-invalid={!!errors.email}
+              aria-describedby={describedBy(emailId, "email")}
+              className={`${inputBase} pr-3 ${ring("email")}`}
+            />
+          </Field>
+
+          <Field
+            id={phoneId}
+            label={
+              <>
+                Phone <span className="font-normal text-slate-500">(optional)</span>
+              </>
+            }
+            error={errors.phone}
+            icon={<Phone className="h-5 w-5" />}
+          >
+            {/**disabled={loading} */}
+            <input
+              id={phoneId}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="(555) 123-4567"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              disabled={true}
+              aria-invalid={!!errors.phone}
+              aria-describedby={describedBy(phoneId, "phone")}
+              className={`${inputBase} pr-3 ${ring("phone")}`}
+            />
+          </Field>
+
+          <Field
+            id={passwordId}
+            label="Password"
+            hint="At least 8 characters."
+            error={errors.password}
+            icon={<Lock className="h-5 w-5" />}
+          >
+            {/**disabled={loading} */}
+            <input
+              id={passwordId}
+              type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
+              placeholder="Create a password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={true}
+              aria-invalid={!!errors.password}
+              aria-describedby={describedBy(passwordId, "password", true)}
+              className={`${inputBase} pr-11 ${ring("password")}`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+              className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/20"
+            >
+              {showPassword ? (
+                <EyeOff className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Eye className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+          </Field>
+
+          {/**disabled={loading} */}
+          <button
+            type="submit"
+            disabled={true}
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-teal-800 text-base font-semibold text-white transition-colors hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/30 disabled:cursor-not-allowed disabled:bg-teal-800/70"
+          >
+            {loading && (
+              <Loader2
+                className="h-4 w-4 animate-spin motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+            )}
+            {loading ? "Creating account" : "Create account"}
+          </button>
+        </form>
+
+        <p className="mt-8 text-center text-sm text-slate-600">
+          Already have an account?{" "}
+          <Link
+            href="/login"
+            className="rounded font-medium text-teal-800 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/20"
+          >
+            Sign in
+          </Link>
+        </p>
+      </AuthShell>
+    </>
   );
 }

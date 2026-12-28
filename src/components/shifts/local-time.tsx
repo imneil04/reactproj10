@@ -62,3 +62,27 @@ export function ShiftWhen({
     </time>
   );
 }
+
+
+/** A single moment, like "Dec 5, 3:20 pm", in the viewer's time zone. */
+export function LocalDateTime({ iso }: { iso: string }) {
+  const mounted = useMounted();
+
+  if (!mounted) {
+    return (
+      <span
+        className="inline-block h-4 w-24 animate-pulse rounded bg-slate-200 motion-reduce:animate-none"
+        aria-hidden="true"
+      />
+    );
+  }
+
+  const text = new Intl.DateTimeFormat(undefined, {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(new Date(iso));
+
+  return <time dateTime={iso}>{text}</time>;
+}

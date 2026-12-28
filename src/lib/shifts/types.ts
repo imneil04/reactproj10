@@ -36,3 +36,9 @@ export type SwapOption = ShiftRow & {
 
 export const isActive = (status: RequestStatus) =>
   status === "open" || status === "pending_approval";
+
+/** A request as the admin sees it, including who decided it and when */
+export type AdminRequest = ShiftRequest & {
+  decided_by: string | null;
+  decided_at: string | null;
+};

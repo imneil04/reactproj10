@@ -41,7 +41,7 @@ function BrandPanel() {
           </div>
           <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-4">
             <p className="text-sm text-teal-100/80">Note: covering a family event</p>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-300/20 px-2.5 py-1 text-xs font-medium text-emerald-100">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-300/40 px-2.5 py-1 text-xs font-medium text-emerald-100">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               Approved
             </span>
@@ -65,7 +65,7 @@ function BrandPanel() {
       </svg>
 
       <p className="relative z-10 text-sm text-teal-100/70">
-        Built for clinics, wards, and care teams.
+        Built for clinics, labs, and care teams.
       </p>
     </aside>
   );

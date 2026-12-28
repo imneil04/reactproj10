@@ -9,6 +9,7 @@ import {
 import LogoMark from "@/components/brand/logo-mark";
 import { getCurrentUser } from "@/lib/auth/session";
 import { homePathForRole } from "@/lib/auth/roles";
+import NoticeBanner from "./NoticeBannerHome"; //highlight what project is about
 
 const STEPS = [
   {
@@ -32,7 +33,11 @@ export default async function HomePage() {
   // Signed-in visitors get a shortcut to their dashboard instead of "Sign in"
   const user = await getCurrentUser();
   const ctaHref = user ? homePathForRole(user.role) : "/login";
-  const ctaLabel = user ? "Go to dashboard" : "Sign in";
+  const ctaLabel = user
+    ? user.role === "admin"
+      ? "Go to admin"
+      : "Go to dashboard"
+    : "Sign in";
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-teal-50 via-slate-50 to-emerald-100">
@@ -81,6 +86,7 @@ export default async function HomePage() {
         </div>
       </header>
 
+      <NoticeBanner />
       <main className="relative z-10">
         {/* Hero */}
         <section className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-24 pt-10 sm:px-8 lg:grid-cols-2 lg:pt-20">
@@ -180,7 +186,7 @@ export default async function HomePage() {
       <footer className="relative z-10 border-t border-slate-200/80">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-slate-600 sm:px-8">
           <p>{new Date().getFullYear()} Web app project - Mark Del Rosario</p>
-          <p>Built for clinics, wards, and care teams.</p>
+          <p>Built for clinics, labs, and care teams.</p>
         </div>
       </footer>
     </div>
