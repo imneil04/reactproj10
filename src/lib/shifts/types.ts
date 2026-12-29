@@ -42,3 +42,12 @@ export type AdminRequest = ShiftRequest & {
   decided_by: string | null;
   decided_at: string | null;
 };
+
+/** A shift on the admin schedule */
+export type ScheduleShift = ShiftRow & {
+  user_id: string;
+  /** True while a swap or pickup request is open or pending on this shift */
+  hasActiveRequest: boolean;
+};
+
+export type StaffMember = { id: string; full_name: string };

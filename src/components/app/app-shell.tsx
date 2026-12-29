@@ -5,8 +5,8 @@ import SignOutButton from "@/components/app/sign-out-button";
 import NotificationBell from "@/components/notifications/notification-bell";
 import { homePathForRole, roleLabel } from "@/lib/auth/roles";
 import type { CurrentUser } from "@/lib/auth/session";
-import { getNotifications } from "@/lib/notifications/queries";
 import { NOTIFICATIONS_ENABLED } from "@/lib/notifications/config";
+import { getNotifications } from "@/lib/notifications/queries";
 
 const navLink =
   "rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-700/20";
@@ -24,7 +24,10 @@ export default async function AppShell({
   // Admins work from the admin page; staff use the shifts dashboard
   const links =
     user.role === "admin"
-      ? [{ href: "/admin", label: "Admin" }]
+      ? [
+          { href: "/admin", label: "Admin" },
+          { href: "/admin/schedule", label: "Schedule" },
+        ]
       : [{ href: "/dashboard", label: "Dashboard" }];
   const notifications = NOTIFICATIONS_ENABLED ? await getNotifications(user.id) : null;
   //const notifications = await getNotifications(user.id);
@@ -52,12 +55,11 @@ export default async function AppShell({
               <p className="text-sm font-medium leading-tight text-slate-900">{displayName}</p>
               <p className="text-xs text-slate-500">{roleLabel(user.role)}</p>
             </div>
-            {/**notification condition not here by default, to disable notification bell */}
             {notifications && (
               <NotificationBell
-              initialItems={notifications.items}
-              initialUnread={notifications.unread}
-            />
+                initialItems={notifications.items}
+                initialUnread={notifications.unread}
+              />
             )}
             <SignOutButton />
           </div>

@@ -95,7 +95,7 @@ export default async function HomePage() {
               Welcome to Placeholder
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">
-              Swap shifts without the phone tag. Request a swap, pick up an open
+              Swap shifts with less effort. Request a swap, pick up an open
               shift, and see approvals in one place, so your unit stays covered.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">

@@ -19,7 +19,7 @@ function BrandPanel() {
 
       <div className="relative z-10 max-w-md">
         <h2 className="text-4xl font-semibold leading-tight tracking-tight xl:text-5xl">
-          Swap shifts without the phone tag.
+          Swap shifts with less effort.
         </h2>
         <p className="mt-4 text-base leading-relaxed text-teal-100/90">
           Request a swap, pick up an open shift, and see approvals in one place,
